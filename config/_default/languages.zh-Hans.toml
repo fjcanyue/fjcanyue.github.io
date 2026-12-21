@@ -9,7 +9,8 @@ copyright = "Copy, _right?_ :thinking_face:"
 [params]
   dateFormat = "2006年1月2日"
 
-  # mainSections = ["section1", "section2"]
+  # 首页「最近文章」只收博客，避免三份日报刷屏
+  mainSections = ["posts"]
   # description = "My awesome website"
 
 [params.author]

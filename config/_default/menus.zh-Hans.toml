@@ -15,10 +15,20 @@
   pageRef = "posts"
   weight = 10
 
-# [[main]]
-  # name = "分类"
-  # pageRef = "categories"
-  # weight = 20
+[[main]]
+  name = "每日资源"
+  pageRef = "daily-resource"
+  weight = 20
+
+[[main]]
+  name = "每日科技"
+  pageRef = "daily-tech"
+  weight = 21
+
+[[main]]
+  name = "每日关注"
+  pageRef = "daily-follow"
+  weight = 22
 
 [[main]]
   name = "标签"

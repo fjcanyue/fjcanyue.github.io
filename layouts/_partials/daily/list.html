@@ -1,0 +1,51 @@
+{{- $p := .page -}}
+{{- $pages := $p.Pages.ByDate.Reverse -}}
+<article class="daily daily--{{ .variant }} daily--index">
+  <header class="daily-masthead">
+    <div class="daily-kicker">
+      <span class="daily-kicker__site">风间小筑</span>
+      <span class="daily-kicker__column">{{ .column }}</span>
+      <span class="daily-kicker__date">{{ .schedule }}</span>
+    </div>
+    <h1 class="daily-title daily-title--index">{{ $p.Title }}</h1>
+    {{ with $p.Description }}
+      <p class="daily-deck">{{ . }}</p>
+    {{ end }}
+    {{ with $p.Content }}
+      <div class="daily-standfirst">{{ . }}</div>
+    {{ end }}
+  </header>
+
+  {{ if $pages }}
+    {{- $latest := index $pages 0 -}}
+    <section class="daily-latest">
+      <p class="daily-section-label">最新一期 · {{ $latest.Date.Format "2006年1月2日" }}</p>
+      <h2 class="daily-latest__title"><a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></h2>
+      {{ with $latest.Description }}
+        <p class="daily-latest__deck">{{ . }}</p>
+      {{ end }}
+      <a class="daily-latest__more" href="{{ $latest.RelPermalink }}">读这一期 →</a>
+    </section>
+
+    {{- $rest := after 1 $pages -}}
+    {{ if $rest }}
+      <section class="daily-archive">
+        <p class="daily-section-label">往期目录</p>
+        {{ range ($p.Paginate $rest).Pages.GroupByDate "2006" }}
+          <h3 class="daily-archive__year">{{ .Key }} 年</h3>
+          <ul class="daily-archive__list">
+            {{ range .Pages }}
+              <li>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ partial "pagination.html" $p }}
+      </section>
+    {{ end }}
+  {{ else }}
+    <p class="daily-empty">第一期还在路上，明早见。</p>
+  {{ end }}
+</article>

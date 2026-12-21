@@ -1,0 +1,37 @@
+{{- $p := .page -}}
+{{- $weekdays := slice "星期日" "星期一" "星期二" "星期三" "星期四" "星期五" "星期六" -}}
+<article class="daily daily--{{ .variant }}">
+  <header class="daily-masthead">
+    <div class="daily-kicker">
+      <span class="daily-kicker__site">风间小筑</span>
+      <span class="daily-kicker__column">{{ .column }}</span>
+      <span class="daily-kicker__date">{{ $p.Date.Format "2006年1月2日" }} · {{ index $weekdays (int $p.Date.Weekday) }}</span>
+    </div>
+    <h1 class="daily-title">{{ $p.Title }}</h1>
+    {{ with $p.Description }}
+      <p class="daily-deck">{{ . }}</p>
+    {{ end }}
+    <div class="daily-byline">
+      {{ with $p.Params.window }}<span>{{ . }}</span>{{ end }}
+      {{ with $p.Params.sourceNote }}<span>{{ . }}</span>{{ end }}
+      <span>约 {{ $p.ReadingTime }} 分钟</span>
+      <span>{{ $p.Date.Format "15:04" }} 出刊</span>
+    </div>
+  </header>
+
+  <div class="daily-body">
+    {{ $p.Content }}
+  </div>
+
+  <footer class="daily-colophon">
+    <nav class="daily-pager" aria-label="往期">
+      {{ with $p.NextInSection }}
+        <a class="daily-pager__next" href="{{ .RelPermalink }}"><span>下一期</span>{{ .Title }}</a>
+      {{ end }}
+      <a class="daily-pager__index" href="{{ $p.CurrentSection.RelPermalink }}">{{ .column }} · 往期目录</a>
+      {{ with $p.PrevInSection }}
+        <a class="daily-pager__prev" href="{{ .RelPermalink }}"><span>上一期</span>{{ .Title }}</a>
+      {{ end }}
+    </nav>
+  </footer>
+</article>
