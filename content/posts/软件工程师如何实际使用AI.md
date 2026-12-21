@@ -9,9 +9,9 @@ thumbnail: thumb-software-engineers-ai-usage.jpg
 
 本文汇总了数十位一线软件工程师的真实经验，揭示AI在编程中的实际应用、优势和局限性。
 
-![程序员使用AI编程](https://media.wired.com/photos/6566a7e0c9a1d537c6467a7c/master/w_1600,c_limit/How-Software-Engineers-Actually-Use-AI-Business.jpg)
+![程序员使用AI编程](/images/thumb-ai-coding.jpg)
 
-图片来源：Wired
+图片来源：Unsplash
 
 <!-- more -->
 

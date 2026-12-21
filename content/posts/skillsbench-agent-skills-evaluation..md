@@ -1,6 +1,7 @@
 ---
 title: 解析 SkillsBench (arXiv:2602.12670)：给 Agent 外挂技能究竟是不是伪需求？
 date: 2026-03-06 11:59:23
+thumbnail: "thumb-skillsbench.jpg"
 tag: ["LLM", "Agent", "论文解读", "AI工程实践", "SkillsBench"]
 ---
 

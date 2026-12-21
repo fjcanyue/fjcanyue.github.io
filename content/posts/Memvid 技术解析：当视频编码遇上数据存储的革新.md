@@ -2,7 +2,7 @@
 title: Memvid 技术解析：当视频编码遇上数据存储的革新
 date: 2025-06-04 23:59:23
 tags: ["memvid", "faiss", "github", "ai", "library"]
-thumbnail: "https://pypi.org/static/images/logo-small.8998e9d1.svg"
+thumbnail: "thumb-memvid.jpg"
 ---
 
 在数据爆炸的时代，我们不断寻求更高效、更经济的数据存储方案。Memvid 项目 (https://github.com/Olow304/memvid) 另辟蹊径，提出了一种颇具创意的思路：将文本数据编码为二维码，并将其嵌入视频帧中，从而实现一种新颖的数据存储和检索机制。这种方法巧妙地结合了视频编码的高压缩率和二维码的便捷信息承载能力，为特定场景下的数据存储提供了新的可能性。

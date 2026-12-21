@@ -2,7 +2,7 @@
 title: Kubernetes 实战：从零到一创建监控 Token
 date: 2025-06-10 19:45:55
 tags: ["Kubernetes", "监控", "RBAC", "安全", "DevOps"]
-thumbnail: "https://tse4-mm.cn.bing.net/th/id/OIP-C.Rz0CSQWjZOMEqmynFJOTMQAAAA?rs=1&pid=ImgDetMain"
+thumbnail: "thumb-kubernetes.jpg"
 ---
 
 在 Kubernetes 的世界里，为外部应用（如 Prometheus、Grafana Agent 或 CI/CD 流水线）创建一个安全的访问凭证是每个运维和 DevOps 工程师的必备技能。这个凭证，通常是一个 Bearer Token，就像一把钥匙，允许应用与 Kubernetes API Server 对话。

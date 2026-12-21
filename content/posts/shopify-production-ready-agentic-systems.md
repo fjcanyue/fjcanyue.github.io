@@ -4,7 +4,7 @@ date: 2025-09-16 10:59:23
 description: "深入解析 Shopify 在构建其 AI 助手 Sidekick 过程中总结的宝贵经验，探讨生产级 Agent 系统所需的架构设计、评估挑战与解决方案。"
 categories: ["tech"]
 tags: ["ai", "agentic-systems", "shopify", "llm", "architecture"]
-thumbnail: https://cdn.shopify.com/s/files/1/0779/4361/articles/image_1_22dc70db-d4c8-4175-8c9b-3638274a2e6b.png?v=1756239806&originalWidth=1848&originalHeight=782&width=1800
+thumbnail: "thumb-shopify-agentic.jpg"
 ---
 
 > 摘要：随着 AI Agent 从理论走向实践，如何构建一个稳定、可扩展且可靠的生产级系统成为核心挑战。本文深入探讨了 Shopify 工程团队在打造其 AI 助手 Sidekick 过程中的经验教训，重点介绍了他们为解决“工具复杂性问题”而设计的 JIT（Just-in-Time）指令架构，以及如何建立一套与人类判断对齐的、可信赖的 LLM 评估体系。

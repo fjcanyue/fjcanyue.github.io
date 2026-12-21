@@ -2,13 +2,13 @@
 title: Gabe Newell：一位重新定义了游戏界的远见者与革新者
 date: 2025-05-24 09:45:55
 tags: ["游戏产业", "Valve", "Steam", "半条命", "创新", "人物", "游戏开发", "数字发行"]
-thumbnail: "https://tse3-mm.cn.bing.net/th/id/OIP-C.Ud8dTsACkYY9ZSLvTi5hBAAAAA?r=0&rs=1&pid=ImgDetMain"
+thumbnail: "thumb-gabe-newell.jpg"
 ---
 
 Gabe Newell，这个在数字娱乐领域掷地有声的名字，被全球数百万玩家亲切地称为"G胖"或"Gaben"。作为 Valve Corporation 的联合创始人兼总裁，以及革命性数字发行平台 Steam 的主要推动者，Newell 不仅塑造了 PC 游戏的现代格局，更以其独特的领导风格和对创新的不懈追求，成为了业界传奇。让我们更深入地探索这位行业巨擘的非凡历程，包括他所克服的挑战和取得的辉煌成就。
 
-![Gabe Newell at The International 2019](https://cdn.oneesports.gg/cdn-data/2021/10/Gabe_Newell-450x253.jpg)
-*Gabe Newell (摄于2019年国际邀请赛)*
+![Gabe Newell 在 GDC 2010 上演讲](/images/thumb-gabe-newell.jpg)
+*Gabe Newell 在 GDC 2010 上演讲*
 
 <!-- more -->
 

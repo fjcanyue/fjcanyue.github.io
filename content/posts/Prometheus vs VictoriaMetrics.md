@@ -2,7 +2,7 @@
 title: Prometheus vs VictoriaMetrics
 date: 2025-06-04 19:45:55
 tags: ["游戏产业", "Valve", "Steam", "半条命", "创新", "科技人物", "游戏开发", "数字发行"]
-thumbnail: "https://last9.ghost.io/content/images/2023/07/Prometheus_vs_Victoria_Metrics.png"
+thumbnail: "thumb-prometheus-victoriametrics.jpg"
 ---
 
 Prometheus 和 VictoriaMetrics 是两款流行的开源监控和时间序列数据库解决方案。虽然它们都服务于相似的目的，但在架构、性能、可扩展性和功能集方面存在显著差异。本文将深入探讨这两者之间的关键区别，帮助您根据具体需求做出明智的选择。
@@ -21,7 +21,7 @@ Prometheus 和 VictoriaMetrics 是两款流行的开源监控和时间序列数�
     - 其本地存储通常不是为无限期的长期存储而设计的。
     - 为了实现高可用性和水平扩展，Prometheus 通常需要依赖 Thanos 或 Cortex 这样的外部组件，这会增加架构的复杂性。 例如，Thanos 通过 Sidecar、Query、Store、Compact 等组件来实现全局查询视图、无限存储和数据压缩。
     
-    ![](https://last9.ghost.io/content/images/2023/07/image-4.png)
+    ![](/images/prometheus-architecture.svg)
     
 - **VictoriaMetrics 架构**:
     - VictoriaMetrics 采用了更为模块化的架构，即使是其集群版本也相对简洁。 其核心组件包括：
@@ -30,7 +30,7 @@ Prometheus 和 VictoriaMetrics 是两款流行的开源监控和时间序列数�
         - `vmstorage`: 负责数据的实际存储和压缩。
     - 这种设计天然支持水平扩展和高可用性，因为每个组件都可以独立扩展。 它避免了 Prometheus 在扩展时可能遇到的复杂性。
     
-    ![](https://last9.ghost.io/content/images/2023/07/image-3.png)
+    ![](/images/vm-cluster.jpg)
     
 
 ## **3. 核心差异对比**

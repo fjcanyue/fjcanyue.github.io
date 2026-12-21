@@ -31,7 +31,7 @@ tags: ["java", "template-engine", "performance", "benchmark", "thymeleaf", "free
 
 <!-- more -->
 
-![Java 模板引擎性能对比结果图](https://github.com/fjcanyue/template-benchmark/raw/master/results.png "Benchmark Results Chart")
+![Java 模板引擎性能对比结果图](/images/template-benchmark-results.png "Benchmark Results Chart")
 *图：各模板引擎性能对比柱状图 (越高越好)*
 
 ## 结果分析与讨论

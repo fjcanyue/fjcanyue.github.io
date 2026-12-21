@@ -4,7 +4,7 @@ date: 2020-07-01 16:59:23
 tags: ["mysql", "性能调优", "参数配置", "database", "innodb"]
 ---
 
-![](https://www.percona.com/blog/wp-content/uploads/2020/06/Parameters-to-Tune-for-MySQL-Performance.png)
+![](/images/thumb-mysql.jpg)
 
 本文翻译自 Percona 博客文章 [MySQL 101: Parameters to Tune for MySQL Performance](https://www.percona.com/blog/2020/06/30/mysql-101-parameters-to-tune-for-mysql-performance/)，原作者：[@jordan](https://www.percona.com/blog/author/jordan/)。
 

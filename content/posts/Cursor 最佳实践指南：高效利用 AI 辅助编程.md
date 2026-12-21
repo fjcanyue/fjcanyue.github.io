@@ -9,8 +9,7 @@ thumbnail: "thumb-cursor-best-practices.jpg"
 
 <!-- more -->
 
-![](https://www.cursor.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwatch-demo.7a9056ad.webp&w=1024&q=100)
-<!-- 注意：此图片链接依赖 Cursor 网站的 Next.js 优化服务，可能无法在所有地方稳定显示。建议下载图片并存储在本地 `/static/images` 目录下，然后使用本地路径引用。 -->
+![](/images/thumb-cursor-coding.jpg)
 
 ---
 
