@@ -3,7 +3,7 @@ title: "AI Agent 操作生命周期：从原型到生产的演进 (2025版核心
 date: 2025-09-09 16:59:23
 tags: ["ai", "agent", "agent-lifecycle", "agentops", "llm", "architecture", "chatops"]
 description: "AI Agent 的生命周期远不止 Perceive-Plan-Act。本文深入探讨了一个生产级的、包含人类在环的五阶段操作生命周期模型，揭示了从原型 Agent 演进到可靠的企业级应用的必备架构和核心概念。"
-thumbnail: "https://cdn.thenewstack.io/media/2025/09/886809d3-agents12-1024x576.png"
+thumbnail: "thumb-ai-agent-lifecycle.jpg"
 ---
 
 AI Agent 正在从实验性技术转变为企业运营的核心组成部分。但一个能在演示中完成任务的原型 Agent，与一个能在生产环境中可靠运行、处理高风险任务的生产级 Agent 之间，存在着巨大的鸿沟。其根本区别在于一个更成熟、更严谨的**操作生命周期**。

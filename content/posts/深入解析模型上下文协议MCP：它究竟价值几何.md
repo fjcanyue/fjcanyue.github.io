@@ -5,7 +5,7 @@ description: "模型上下文协议（MCP）作为连接AI代理与外部世界�
 categories: ["tech"]
 tags: ["AI", "Agent", "MCP", "API", "LLM"]
 toc: true
-thumbnail: https://cdn.thenewstack.io/media/2025/09/97717475-mcp-logo-2-1024x576.png
+thumbnail: "thumb-mcp.jpg"
 ---
 
 > 摘要：模型上下文协议（Model Context Protocol, MCP）为 AI 代理与外部数据和服务的交互提供了一个开放标准。它并非万能灵药，但在特定场景下能发挥巨大价值。本文旨在剖析 MCP 的核心优势、适用场景与潜在风险，帮助你判断它是否适合你的下一个项目。

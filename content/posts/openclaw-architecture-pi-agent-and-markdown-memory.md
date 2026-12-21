@@ -3,7 +3,7 @@ title: "OpenClaw 深度解构：极简核心 Pi 与 Markdown 本地记忆的革�
 date: 2026-02-01 16:59:23
 tags: ["ai", "agent", "openclaw", "local-first", "llm", "architecture", "memory", "pi"]
 description: "深入解析 2026 年爆火的 OpenClaw 项目，揭秘其背后的两大核心技术：Armin Ronacher 打造的极简执行引擎 'Pi' 与 Manthan Gupta 提出的 Markdown 本地记忆架构。文章探讨了 Local-First AI 如何通过“软件构建软件”和“纯文本即记忆”重塑 Agent 的未来。"
-thumbnail: "https://www.androidheadlines.com/wp-content/uploads/2026/02/openclaw.webp"
+thumbnail: "thumb-openclaw.jpg"
 ---
 
 如果你最近没有生活在断网的深山里，一定被 **OpenClaw**（新闻中常被称为 Clawdbot 或 MoltBot）刷屏了。这个开源项目在 2026 年初席卷了技术圈，成为了“Local-First AI”（本地优先人工智能）的标志性事件。
