@@ -18,7 +18,7 @@ draft: false
 description: "今天 9 个正式版。Hugo 修了模板缓存的旧 bug，yt-dlp 跟上了站点的改版，其余多是小修小补。"
 tags: ["daily-resource"]
 window: "12月20日 08:30 – 12月21日 08:30"
-sourceNote: "检查 60 个仓库与 5 个下载页"
+sourceNote: "检查 59 个仓库与 5 个下载页"
 showComments: false
 ---
 ```
