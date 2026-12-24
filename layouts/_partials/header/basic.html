@@ -1,0 +1,106 @@
+{{- /* 站点顶部导航：保留 Congo 搜索与外观切换 ID，新增当前路由高亮 */ -}}
+<header class="site-header print:hidden">
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-brand">
+      {{- if .Site.Params.header.logo }}
+        {{- $logo := resources.Get .Site.Params.header.logo }}
+        {{- if $logo }}
+          <a href="{{ "" | relLangURL }}" class="site-brand__logo" aria-label="{{ .Site.Title }}">
+            <img src="{{ $logo.Permalink }}" alt="{{ .Site.Title }}" />
+          </a>
+        {{- end }}
+      {{- end }}
+      {{- if .Site.Params.header.showTitle | default true }}
+        <a class="site-brand__title" rel="me" href="{{ "" | relLangURL }}">
+          <span class="site-brand__mark" aria-hidden="true"></span>
+          <span>{{ .Site.Title | markdownify | emojify }}</span>
+        </a>
+      {{- end }}
+    </div>
+
+    <div class="site-nav__right">
+      {{- if .Site.Menus.main }}
+        <ul class="site-menu">
+          {{- range .Site.Menus.main }}
+            {{- if and (eq .Params.action "locale") (or (not page.IsTranslated) (not hugo.IsMultilingual)) }}
+              {{- continue }}
+            {{- end }}
+            {{- if eq .Params.action "search" }}
+              {{- $.Scratch.Add "searchCount" 1 }}
+              {{- if $.Site.Params.enableSearch | default false }}
+                <li class="site-menu__item site-menu__item--action">
+                  <button
+                    id="search-button-{{ $.Scratch.Get "searchCount" }}"
+                    class="site-icon-btn"
+                    type="button"
+                    aria-label="{{ .Title | default (i18n "search.open_button_title") }}"
+                    title="{{ .Title | default (i18n "search.open_button_title") }}"
+                  >
+                    {{- partial "icon.html" (.Params.icon | default "search") -}}
+                  </button>
+                </li>
+              {{- end }}
+            {{- else if eq .Params.action "appearance" }}
+              {{- $.Scratch.Add "switchCount" 1 }}
+              <li class="site-menu__item site-menu__item--action">
+                <button
+                  id="appearance-switcher-{{ $.Scratch.Get "switchCount" }}"
+                  class="site-icon-btn"
+                  type="button"
+                  aria-label="切换明暗主题"
+                  title="切换明暗主题"
+                >
+                  <span class="site-icon-btn__light">{{ partial "icon.html" "moon" }}</span>
+                  <span class="site-icon-btn__dark">{{ partial "icon.html" "sun" }}</span>
+                </button>
+              </li>
+            {{- else if eq .Params.action "locale" }}
+              {{- $.Scratch.Add "localeCount" 1 }}
+              <li class="site-menu__item site-menu__item--action">
+                {{ partial "translations.html" . }}
+              </li>
+            {{- else }}
+              {{- $isActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (ne .PageRef "") (eq $.Section .PageRef)) (and (eq .PageRef "tags") (eq $.Kind "taxonomy") (eq $.Data.Plural "tags")) (and (eq .PageRef "tags") (eq $.Kind "term") (eq $.Data.Plural "tags")) -}}
+              <li class="site-menu__item">
+                <a
+                  href="{{ .URL }}"
+                  class="site-menu__link{{ if $isActive }} is-active{{ end }}"
+                  {{ if $isActive }}aria-current="page"{{ end }}
+                  {{ with .Title }}title="{{ . }}"{{ end }}
+                  {{ with .Params.rel }}rel="{{ . }}"{{ end }}
+                  {{ with .Params.target }}target="{{ . }}"{{ end }}
+                >{{ .Name | markdownify | emojify }}</a>
+              </li>
+            {{- end }}
+          {{- end }}
+          {{- if and ($.Site.Params.enableSearch | default false) (eq ($.Scratch.Get "searchCount") 0) }}
+            <li class="site-menu__item site-menu__item--action">
+              <button
+                id="search-button-m0"
+                class="site-icon-btn"
+                type="button"
+                aria-label="{{ i18n "search.open_button_title" }}"
+                title="{{ i18n "search.open_button_title" }}"
+              >
+                {{ partial "icon.html" "search" }}
+              </button>
+            </li>
+          {{- end }}
+        </ul>
+      {{- end }}
+
+      {{- if .Site.Params.footer.showAppearanceSwitcher | default false }}
+        <button
+          id="appearance-switcher-header"
+          class="site-icon-btn site-theme-toggle"
+          type="button"
+          aria-label="切换明暗主题"
+          title="切换明暗主题"
+        >
+          <span class="site-icon-btn__light">{{ partial "icon.html" "moon" }}</span>
+          <span class="site-icon-btn__dark">{{ partial "icon.html" "sun" }}</span>
+        </button>
+      {{- end }}
+    </div>
+  </nav>
+</header>

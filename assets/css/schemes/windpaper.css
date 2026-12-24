@@ -1,0 +1,40 @@
+/* Windpaper editorial scheme — warm rice-paper & ink harmonized with 每日三刊 */
+:root {
+  --color-neutral: 250, 248, 244;
+  /* Warm Stone Neutral */
+  --color-neutral-50: 245, 242, 236;
+  --color-neutral-100: 239, 235, 227;
+  --color-neutral-200: 226, 220, 209;
+  --color-neutral-300: 204, 197, 184;
+  --color-neutral-400: 148, 141, 130;
+  --color-neutral-500: 111, 106, 97;
+  --color-neutral-600: 84, 79, 72;
+  --color-neutral-700: 58, 54, 48;
+  --color-neutral-800: 32, 30, 27;
+  --color-neutral-900: 28, 26, 23;
+  --color-neutral-950: 18, 17, 15;
+  /* Editorial Cinnabar / Crimson (harmonized with 每日科技 #9e2b25) */
+  --color-primary-50: 252, 244, 243;
+  --color-primary-100: 248, 229, 227;
+  --color-primary-200: 240, 201, 197;
+  --color-primary-300: 228, 162, 155;
+  --color-primary-400: 224, 122, 111;
+  --color-primary-500: 184, 65, 58;
+  --color-primary-600: 158, 43, 37;
+  --color-primary-700: 132, 34, 30;
+  --color-primary-800: 109, 30, 27;
+  --color-primary-900: 88, 27, 25;
+  --color-primary-950: 52, 14, 13;
+  /* Mineral Teal (harmonized with 每日资源 #14666b) */
+  --color-secondary-50: 241, 249, 249;
+  --color-secondary-100: 221, 241, 242;
+  --color-secondary-200: 187, 225, 227;
+  --color-secondary-300: 136, 199, 203;
+  --color-secondary-400: 95, 184, 189;
+  --color-secondary-500: 45, 136, 141;
+  --color-secondary-600: 20, 102, 107;
+  --color-secondary-700: 19, 82, 87;
+  --color-secondary-800: 19, 65, 70;
+  --color-secondary-900: 18, 53, 57;
+  --color-secondary-950: 10, 32, 35;
+}

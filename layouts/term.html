@@ -1,0 +1,44 @@
+{{ define "main" }}
+  <header class="page-head">
+    {{ if .Params.showBreadcrumbs | default (.Site.Params.list.showBreadcrumbs | default false) }}
+      <div class="page-head__crumbs">{{ partial "breadcrumbs.html" . }}</div>
+    {{ end }}
+    <p class="home-section__eyebrow">TAG</p>
+    <h1 class="page-head__title">#{{ .Title }}</h1>
+    <p class="page-head__desc">共 {{ len .Data.Pages }} 篇相关内容。</p>
+  </header>
+
+  {{ if .Data.Pages }}
+    <section class="archive-stream">
+      {{ if $.Params.groupByYear | default ($.Site.Params.list.groupByYear | default true) }}
+        {{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}
+          <div class="archive-year">
+            <h2 class="archive-year__label">{{ .Key }}</h2>
+            <span class="archive-year__rule" aria-hidden="true"></span>
+            <span class="archive-year__count">{{ len .Pages }} 篇</span>
+          </div>
+          <div class="article-list">
+            {{ range .Pages }}
+              {{ partial "article-link.html" . }}
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ else }}
+        <div class="article-list">
+          {{ range (.Paginate .Pages).Pages }}
+            {{ partial "article-link.html" . }}
+          {{ end }}
+        </div>
+      {{ end }}
+    </section>
+    <div class="site-pagination">
+      {{ partial "pagination.html" . }}
+    </div>
+  {{ else }}
+    <section class="prose mt-10 dark:prose-invert">
+      <p class="border-t py-8">
+        <em>{{ i18n "list.no_articles" | emojify }}</em>
+      </p>
+    </section>
+  {{ end }}
+{{ end }}

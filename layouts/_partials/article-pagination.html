@@ -1,0 +1,34 @@
+{{- /* 博客文章上下篇导航：双列卡片式排版，避免长标题在中间碰撞 */ -}}
+{{- if .Params.showPagination | default (.Site.Params.article.showPagination | default true) }}
+  {{- if or .NextInSection .PrevInSection }}
+    {{- $next := .NextInSection }}
+    {{- $prev := .PrevInSection }}
+    {{- if .Params.invertPagination | default (.Site.Params.article.invertPagination | default false) }}
+      {{- $next = .PrevInSection }}
+      {{- $prev = .NextInSection }}
+    {{- end }}
+    <nav class="post-pager" aria-label="上下篇导航">
+      {{- if $prev }}
+        <a class="post-pager__card post-pager__card--prev" href="{{ $prev.RelPermalink }}">
+          <span class="post-pager__label">&larr; 上一篇</span>
+          <span class="post-pager__title">{{ $prev.Title | emojify }}</span>
+          {{- if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+            <span class="post-pager__date">{{ partial "meta/date.html" $prev.Date }}</span>
+          {{- end }}
+        </a>
+      {{- else }}
+        <div class="post-pager__spacer" aria-hidden="true"></div>
+      {{- end }}
+
+      {{- if $next }}
+        <a class="post-pager__card post-pager__card--next" href="{{ $next.RelPermalink }}">
+          <span class="post-pager__label">下一篇 &rarr;</span>
+          <span class="post-pager__title">{{ $next.Title | emojify }}</span>
+          {{- if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+            <span class="post-pager__date">{{ partial "meta/date.html" $next.Date }}</span>
+          {{- end }}
+        </a>
+      {{- end }}
+    </nav>
+  {{- end }}
+{{- end }}

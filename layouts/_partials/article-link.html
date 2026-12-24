@@ -1,84 +1,91 @@
-<article class="mt-6 flex flex-row">
-    {{- $images := $.Resources.ByType "image" }}
-    {{- $thumbnail := $images.GetMatch (.Params.thumbnail | default "*thumb*") }}
-    {{- $feature := $images.GetMatch (.Params.feature | default "*feature*") | default $thumbnail }}
-    
-    <!-- 支持静态目录中的图片 -->
-    {{- $hasFeature := false }}
-    {{- if $feature }}
-        {{- $hasFeature = true }}
-    {{- else if .Params.thumbnail }}
-        {{- $hasFeature = true }}
-    {{- end }}
-    
-    {{- if $hasFeature }}
-      <div class="flex-none pe-4 sm:pe-6 ">
-        <a href="{{ with $.Params.externalUrl }}{{ . }}{{ else }}{{ $.RelPermalink }}{{ end }}" aria-label="{{ $.Title | emojify }}">
+{{- /* 文章列表卡片：统一缩略图比例、简洁双行摘要与轻盈悬停交互 */ -}}
+{{- $images := $.Resources.ByType "image" }}
+{{- $thumbnail := $images.GetMatch (.Params.thumbnail | default "*thumb*") }}
+{{- $feature := $images.GetMatch (.Params.feature | default "*feature*") | default $thumbnail }}
+{{- $hasFeature := or $feature (ne (.Params.thumbnail | default "") "") }}
+{{- $href := .Params.externalUrl | default .RelPermalink }}
+{{- $isExternal := ne (.Params.externalUrl | default "") "" }}
+
+<article class="post-card{{ if not $hasFeature }} post-card--text{{ end }}">
+  {{- if $hasFeature }}
+    <a class="post-card__media" href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="external noopener noreferrer"{{ end }} aria-label="{{ $.Title | emojify }}">
+      {{- if $feature }}
+        {{- if eq $feature.MediaType.SubType "svg" }}
           <img
-            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "" }}"
-            {{ if $feature }}
-              {{ if eq .MediaType.SubType "svg" }}
-                class="w-24 max-w-[6rem] max-h-[4.5rem] rounded-md sm:max-h-[7.5rem] sm:w-40 sm:max-w-[10rem]" src="{{ .RelPermalink }}"
-              {{ else }}
-                class="w-24 rounded-md sm:w-40" srcset="{{- (.Fill "160x120 smart").RelPermalink }} 160w, {{- (.Fill "320x240 smart").RelPermalink }} 2x"
-                src="{{ (.Fill "160x120 smart").RelPermalink }}" width="160" height="120"
-              {{ end }}
-            {{ else }}
-              {{ if hasPrefix .Params.thumbnail "http" }}
-                class="w-24 rounded-md sm:w-40" src="{{ .Params.thumbnail }}" width="160" height="120"
-              {{ else }}
-                class="w-24 rounded-md sm:w-40" src="{{ (print "/images/" .Params.thumbnail) | relURL }}" width="160" height="120"
-              {{ end }}
-            {{ end }}
-            {{ if $.Site.Params.enableImageLazyLoading | default true }}
-              loading="lazy"
-            {{ end }}
+            src="{{ $feature.RelPermalink }}"
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default $.Title }}"
+            class="post-card__img"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
           />
-        </a>
+        {{- else }}
+          <img
+            srcset="{{ ($feature.Fill "320x200 smart").RelPermalink }} 320w, {{ ($feature.Fill "640x400 smart").RelPermalink }} 640w"
+            sizes="(max-width: 640px) 100vw, 224px"
+            src="{{ ($feature.Fill "320x200 smart").RelPermalink }}"
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default $.Title }}"
+            width="320"
+            height="200"
+            class="post-card__img"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+          />
+        {{- end }}
+      {{- else }}
+        {{- if hasPrefix .Params.thumbnail "http" }}
+          <img
+            src="{{ .Params.thumbnail }}"
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default $.Title }}"
+            width="320"
+            height="200"
+            class="post-card__img"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+          />
+        {{- else }}
+          <img
+            src="{{ (print "/images/" .Params.thumbnail) | relURL }}"
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default $.Title }}"
+            width="320"
+            height="200"
+            class="post-card__img"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+          />
+        {{- end }}
+      {{- end }}
+    </a>
+  {{- end }}
+
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      {{ partial "article-meta.html" . }}
+    </div>
+
+    <h3 class="post-card__title">
+      <a href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="external noopener noreferrer"{{ end }}>
+        {{ .Title | emojify }}
+      </a>
+      {{- if $isExternal }}
+        <span class="post-card__ext" title="{{ i18n "list.externalurl_title" }}">&#8599;</span>
+      {{- end }}
+      {{- if and .Draft .Site.Params.article.showDraftLabel }}
+        <span class="post-card__draft">{{ partial "badge.html" (i18n "article.draft" | emojify) }}</span>
+      {{- end }}
+      {{- if templates.Exists "_partials/extend-article-link.html" }}
+        {{ partial "extend-article-link.html" . }}
+      {{- end }}
+    </h3>
+
+    {{- if .Params.showSummary | default (.Site.Params.list.showSummary | default false) }}
+      {{- $snippet := .Description | default (.Summary | plainify) -}}
+      {{- with $snippet }}
+        <p class="post-card__summary">{{ . | plainify | strings.TrimSpace | truncate 135 }}</p>
+      {{- end }}
+    {{- end }}
+
+    {{- with (.GetTerms "tags") }}
+      <div class="post-card__tags">
+        {{- range first 3 . }}
+          <a class="post-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+        {{- end }}
       </div>
     {{- end }}
-    <div>
-      <h3 class="flex items-center text-xl font-semibold">
-        {{ with .Params.externalUrl }}
-          <div>
-            <a
-              class="text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 dark:text-neutral"
-              href="{{ . }}"
-              target="_blank"
-              rel="external"
-              >{{ $.Title | emojify }}</a
-            >
-            <span
-              class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500"
-              title="{{ i18n "list.externalurl_title" }}"
-            >
-              <span class="rtl:hidden">&#8599;</span>
-              <span class="ltr:hidden">&#8598;</span>
-            </span>
-          </div>
-        {{ else }}
-          <a
-            class="text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 dark:text-neutral"
-            href="{{ .RelPermalink }}"
-            >{{ .Title | emojify }}</a
-          >
-        {{ end }}
-        {{ if and .Draft .Site.Params.article.showDraftLabel }}
-          <div class="ms-2">
-            {{ partial "badge.html" (i18n "article.draft" | emojify) }}
-          </div>
-        {{ end }}
-        {{ if templates.Exists "partials/extend-article-link.html" }}
-          {{ partial "extend-article-link.html" . }}
-        {{ end }}
-      </h3>
-      <div class="text-sm text-neutral-500 dark:text-neutral-400">
-        {{ partial "article-meta.html" . }}
-      </div>
-      {{ if .Params.showSummary | default (.Site.Params.list.showSummary | default false) }}
-        <div class="prose py-1 dark:prose-invert">
-          {{ .Summary | emojify }}
-        </div>
-      {{ end }}
-    </div>
-  </article>
+  </div>
+</article>

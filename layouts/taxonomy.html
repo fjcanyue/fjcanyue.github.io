@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="page-head">
+    {{ if .Params.showBreadcrumbs | default (.Site.Params.list.showBreadcrumbs | default false) }}
+      <div class="page-head__crumbs">{{ partial "breadcrumbs.html" . }}</div>
+    {{ end }}
+    <h1 class="page-head__title">{{ .Title }}</h1>
+    <p class="page-head__desc">共收录 {{ len .Data.Terms }} 个标签，按文章数量排序。</p>
+  </section>
+
+  {{ if .Content }}
+    <section class="prose mt-0 mb-8 max-w-prose dark:prose-invert">
+      {{ .Content | emojify }}
+    </section>
+  {{ end }}
+
+  <section class="tag-cloud" aria-label="标签列表">
+    {{ range .Data.Terms.ByCount }}
+      <a class="tag-pill" href="{{ .Page.RelPermalink }}">
+        <span class="tag-pill__name">{{ .Page.Title }}</span>
+        {{ if $.Site.Params.taxonomy.showTermCount | default true }}
+          <span class="tag-pill__count">{{ .Count }}</span>
+        {{ end }}
+      </a>
+    {{ end }}
+  </section>
+{{ end }}

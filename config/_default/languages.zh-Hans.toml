@@ -4,14 +4,14 @@ direction = "ltr"
 weight = 2
 
 title = "风间小筑"
-copyright = "Copy, _right?_ :thinking_face:"
+copyright = "© 2026 风间小筑 · fjcanyue"
 
 [params]
   dateFormat = "2006年1月2日"
 
   # 首页「最近文章」只收博客，避免三份日报刷屏
   mainSections = ["posts"]
-  # description = "My awesome website"
+  description = "风间小筑：记录软件工程、AI 实践与每日精选资讯。"
 
 [params.author]
   name = "fjcanyue"

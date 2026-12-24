@@ -1,0 +1,9 @@
+{{- /* 文章侧边目录：桌面与移动端均展示清晰的「目录」标题 */ -}}
+<details open class="article-toc">
+  <summary class="article-toc__title">
+    {{ i18n "article.table_of_contents" }}
+  </summary>
+  <div class="article-toc__body">
+    {{ .TableOfContents | emojify }}
+  </div>
+</details>

@@ -1,0 +1,66 @@
+{{- /* 站点页脚：简洁的刊尾版式，含快捷导航、版权与明暗切换 */ -}}
+<footer class="site-footer print:hidden">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-footer__title" href="{{ "" | relLangURL }}">
+        <span class="site-brand__mark" aria-hidden="true"></span>
+        <span>{{ .Site.Title | markdownify | emojify }}</span>
+      </a>
+      <p class="site-footer__tagline">记录软件工程、AI 实践与每日精选资讯。</p>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="{{ "/posts/" | relLangURL }}">博客</a>
+      <a href="{{ "/daily-resource/" | relLangURL }}">每日资源</a>
+      <a href="{{ "/daily-tech/" | relLangURL }}">每日科技</a>
+      <a href="{{ "/daily-follow/" | relLangURL }}">每日关注</a>
+      <a href="{{ "/tags/" | relLangURL }}">标签</a>
+      <a href="{{ "/index.xml" | relLangURL }}">RSS</a>
+    </nav>
+  </div>
+
+  <div class="site-footer__meta">
+    <div class="site-footer__copy">
+      {{- if .Site.Params.footer.showCopyright | default true }}
+        <p>
+          {{- with site.Copyright }}
+            {{ . | emojify | markdownify }}
+          {{- else }}
+            &copy; {{ now.Format "2006" }} {{ .Site.Language.Params.Author.name | markdownify | emojify }}
+          {{- end }}
+        </p>
+      {{- end }}
+      {{- if .Site.Params.footer.showThemeAttribution | default true }}
+        <p class="site-footer__credit">
+          {{- $hugo := `<a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>` -}}
+          {{- $congo := `<a href="https://github.com/jpanther/congo" target="_blank" rel="noopener noreferrer">Congo</a>` -}}
+          {{ i18n "footer.powered_by" (dict "Hugo" $hugo "Congo" $congo) | safeHTML }}
+        </p>
+      {{- end }}
+    </div>
+
+    <div class="site-footer__actions">
+      {{- if and (.IsTranslated) (eq ($.Scratch.Get "localeCount") 0) }}
+        <div>
+          {{ partial "translations.html" (dict "ctx" . "dir" "up") }}
+        </div>
+      {{- end }}
+      {{- if .Site.Params.footer.showAppearanceSwitcher | default false }}
+        <button
+          id="appearance-switcher-0"
+          class="site-icon-btn site-footer__switcher"
+          type="button"
+          aria-label="切换明暗主题"
+          title="切换明暗主题"
+        >
+          <span class="site-icon-btn__light">{{ partial "icon.html" "moon" }}</span>
+          <span class="site-icon-btn__dark">{{ partial "icon.html" "sun" }}</span>
+        </button>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- if templates.Exists "_partials/extend-footer.html" }}
+    {{ partial "extend-footer.html" . }}
+  {{- end }}
+</footer>

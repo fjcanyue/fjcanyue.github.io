@@ -1,0 +1,24 @@
+{{- /* 文章底部作者名片：浅底圆框保证线条头像在明暗主题下均清晰可见 */ -}}
+{{- if .Params.showAuthor | default (.Site.Params.article.showAuthor | default true) }}
+  <div class="author-card">
+    {{- $altText := $.Site.Language.Params.Author.name | default "Author" }}
+    {{- with .Site.Language.Params.Author.image }}
+      {{- $authorImage := resources.Get . }}
+      {{- if $authorImage }}
+        <div class="author-card__avatar">
+          {{- partial "picture.html" (dict "img" $authorImage "alt" $altText "class" "author-card__img" "lazy" false) }}
+        </div>
+      {{- end }}
+    {{- end }}
+    <div class="author-card__info">
+      {{- with .Site.Language.Params.Author.name | markdownify | emojify }}
+        <div class="author-card__label">{{ i18n "author.byline_title" | markdownify | emojify }}</div>
+        <div class="author-card__name">{{ . }}</div>
+      {{- end }}
+      {{- with .Site.Language.Params.Author.bio | markdownify | emojify }}
+        <div class="author-card__bio">{{ . }}</div>
+      {{- end }}
+      <div class="author-card__links">{{ partialCached "author-links.html" . }}</div>
+    </div>
+  </div>
+{{- end }}

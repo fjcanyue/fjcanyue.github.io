@@ -1,25 +1,100 @@
-<article
-  class="{{ if not .Site.Params.homepage.showRecent }}
-    h-full
-  {{ end }} flex flex-col items-center justify-center text-center"
-  style="background-image: url('images/wind-turbines.png'); 
-         background-size: cover; 
-         background-position: center; 
-         background-color: aliceblue;
-         background-position: bottom;
-         position: relative;
-         padding: 1px 0;"
->
-  <!-- Add a semi-transparent overlay to ensure text remains readable -->
-  <div class="absolute inset-0 bg-black bg-opacity-10"></div>
-  
-  <!-- Ensure content is positioned above the background -->
-  <div class="relative z-10" style="color: white;">
-    {{ partial "profile.html" }}
-    <section class="prose dark:prose-invert">{{ .Content | emojify }}</section>
-  </div>
-</article>
+{{- /* 首页：风车剪影报头 + 每日三刊头版速览 + 最近博客文章 */ -}}
+<section class="home-hero">
+  <div class="home-hero__art" aria-hidden="true"></div>
+  <div class="home-hero__content">
+    {{- $lazy := false }}
+    {{- $altText := site.Language.Params.Author.name | default site.Title }}
+    {{- with site.Language.Params.Author.image }}
+      {{- $authorImage := resources.Get . }}
+      {{- if $authorImage }}
+        <div class="home-hero__avatar">
+          {{- $webp := $.Site.Params.enableImageWebp | default true }}
+          {{- partial "picture.html" (dict "img" $authorImage "alt" $altText "class" "home-hero__avatar-img" "lazy" $lazy "webp" $webp) }}
+        </div>
+      {{- end }}
+    {{- end }}
 
-<section>
-  {{ partial "recent-articles.html" . }}
+    <h1 class="home-hero__title">{{ site.Title | markdownify | emojify }}</h1>
+    <p class="home-hero__subtitle">
+      {{- with site.Language.Params.Author.headline -}}
+        {{ . | markdownify | emojify }}
+      {{- else -}}
+        记录软件工程、AI 实践与每日精选资讯
+      {{- end -}}
+    </p>
+
+    <div class="home-hero__actions">
+      <a class="home-btn home-btn--primary" href="{{ "/posts/" | relLangURL }}">浏览博客 →</a>
+      <a class="home-btn home-btn--ghost" href="#daily-editions">今日三刊</a>
+    </div>
+
+    <div class="home-hero__social">
+      {{- partial "author-links.html" . }}
+    </div>
+  </div>
+
+  {{- with .Content }}
+    <div class="home-hero__intro prose dark:prose-invert">
+      {{ . | emojify }}
+    </div>
+  {{- end }}
 </section>
+
+{{- /* 每日三刊头版速览（仅读取已有字段，不改动任何日报模板与变量名） */ -}}
+{{- $editions := slice
+  (dict "section" "daily-resource" "variant" "resource" "label" "每日资源" "sub" "发布栏")
+  (dict "section" "daily-tech" "variant" "tech" "label" "每日科技" "sub" "头条")
+  (dict "section" "daily-follow" "variant" "follow" "label" "每日关注" "sub" "副刊")
+-}}
+<section class="home-section" id="daily-editions" aria-labelledby="daily-editions-heading">
+  <div class="home-section__head">
+    <div>
+      <p class="home-section__eyebrow">DAILY EDITIONS</p>
+      <h2 class="home-section__title" id="daily-editions-heading">每日三刊 · 最新一期</h2>
+    </div>
+    <span class="home-section__note">每日清晨出刊</span>
+  </div>
+
+  <div class="edition-grid">
+    {{- range $editions }}
+      {{- $secPage := site.GetPage "section" .section }}
+      {{- if and $secPage $secPage.Pages }}
+        {{- $latest := index ($secPage.Pages.ByDate.Reverse) 0 }}
+        <article class="edition-card edition-card--{{ .variant }}">
+          <div class="edition-card__kicker">
+            <span class="edition-card__col">{{ .label }} · {{ .sub }}</span>
+            <time datetime="{{ $latest.Date.Format "2006-01-02" }}">{{ $latest.Date.Format "01-02" }}</time>
+          </div>
+          <h3 class="edition-card__title">
+            <a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a>
+          </h3>
+          {{- with $latest.Description }}
+            <p class="edition-card__desc">{{ . }}</p>
+          {{- end }}
+          <div class="edition-card__foot">
+            <a class="edition-card__cta" href="{{ $latest.RelPermalink }}">读这一期 →</a>
+            <a class="edition-card__archive" href="{{ $secPage.RelPermalink }}">往期</a>
+          </div>
+        </article>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+
+{{- if .Site.Params.homepage.showRecent | default false }}
+  <section class="home-section" aria-labelledby="recent-posts-heading">
+    <div class="home-section__head">
+      <div>
+        <p class="home-section__eyebrow">RECENT ESSAYS</p>
+        <h2 class="home-section__title" id="recent-posts-heading">{{ i18n "shortcode.recent_articles" | emojify }}</h2>
+      </div>
+      <a class="home-section__more" href="{{ "/posts/" | relLangURL }}">查看全部 →</a>
+    </div>
+
+    <div class="article-list">
+      {{- range first .Site.Params.homepage.recentLimit (.Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) .Site.Params.homepage.recentLimit).Pages }}
+        {{ partial "article-link.html" . }}
+      {{- end }}
+    </div>
+  </section>
+{{- end }}
