@@ -19,6 +19,12 @@
     </div>
   </header>
 
+  {{ if in $p.TableOfContents "<ul" }}
+    <aside class="daily-toc print:hidden" aria-label="文章目录">
+      {{ partial "toc.html" (dict "page" $p) }}
+    </aside>
+  {{ end }}
+
   <div class="daily-body">
     {{ $p.Content }}
   </div>

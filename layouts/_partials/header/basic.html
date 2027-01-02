@@ -25,22 +25,8 @@
             {{- if and (eq .Params.action "locale") (or (not page.IsTranslated) (not hugo.IsMultilingual)) }}
               {{- continue }}
             {{- end }}
-            {{- if eq .Params.action "search" }}
-              {{- $.Scratch.Add "searchCount" 1 }}
-              {{- if $.Site.Params.enableSearch | default false }}
-                <li class="site-menu__item site-menu__item--action">
-                  <button
-                    id="search-button-{{ $.Scratch.Get "searchCount" }}"
-                    class="site-icon-btn"
-                    type="button"
-                    aria-label="{{ .Title | default (i18n "search.open_button_title") }}"
-                    title="{{ .Title | default (i18n "search.open_button_title") }}"
-                  >
-                    {{- partial "icon.html" (.Params.icon | default "search") -}}
-                  </button>
-                </li>
-              {{- end }}
-            {{- else if eq .Params.action "appearance" }}
+            {{- if eq .Params.action "search" }}{{- continue }}{{- end }}
+            {{- if eq .Params.action "appearance" }}
               {{- $.Scratch.Add "switchCount" 1 }}
               <li class="site-menu__item site-menu__item--action">
                 <button
@@ -73,34 +59,43 @@
               </li>
             {{- end }}
           {{- end }}
-          {{- if and ($.Site.Params.enableSearch | default false) (eq ($.Scratch.Get "searchCount") 0) }}
-            <li class="site-menu__item site-menu__item--action">
-              <button
-                id="search-button-m0"
-                class="site-icon-btn"
-                type="button"
-                aria-label="{{ i18n "search.open_button_title" }}"
-                title="{{ i18n "search.open_button_title" }}"
-              >
-                {{ partial "icon.html" "search" }}
-              </button>
-            </li>
-          {{- end }}
         </ul>
       {{- end }}
 
-      {{- if .Site.Params.footer.showAppearanceSwitcher | default false }}
-        <button
-          id="appearance-switcher-header"
-          class="site-icon-btn site-theme-toggle"
-          type="button"
-          aria-label="切换明暗主题"
-          title="切换明暗主题"
-        >
-          <span class="site-icon-btn__light">{{ partial "icon.html" "moon" }}</span>
-          <span class="site-icon-btn__dark">{{ partial "icon.html" "sun" }}</span>
-        </button>
-      {{- end }}
+      <div class="site-nav__actions">
+        {{- if .Site.Params.enableSearch }}
+          {{- $label := i18n "search.open_button_title" }}
+          {{- $icon := "search" }}
+          {{- with where .Site.Menus.main "Params.action" "search" }}
+            {{- $item := index . 0 }}
+            {{- $label = $item.Title | default $label }}
+            {{- $icon = $item.Params.icon | default $icon }}
+          {{- end }}
+          {{- .Scratch.Add "searchCount" 1 }}
+          <button
+            id="search-button-{{ .Scratch.Get "searchCount" }}"
+            class="site-icon-btn"
+            type="button"
+            aria-label="{{ $label }}"
+            title="{{ $label }}"
+          >
+            {{- partial "icon.html" $icon -}}
+          </button>
+        {{- end }}
+
+        {{- if .Site.Params.footer.showAppearanceSwitcher | default false }}
+          <button
+            id="appearance-switcher-header"
+            class="site-icon-btn site-theme-toggle"
+            type="button"
+            aria-label="切换明暗主题"
+            title="切换明暗主题"
+          >
+            <span class="site-icon-btn__light">{{ partial "icon.html" "moon" }}</span>
+            <span class="site-icon-btn__dark">{{ partial "icon.html" "sun" }}</span>
+          </button>
+        {{- end }}
+      </div>
     </div>
   </nav>
 </header>

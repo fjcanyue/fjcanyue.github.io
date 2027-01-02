@@ -9,7 +9,7 @@ colorScheme = "windpaper"
 defaultAppearance = "light" # valid options: light or dark
 autoSwitchAppearance = true
 
-defaultThemeColor = "#FAF8F4"
+defaultThemeColor = "#F7F5EF"
 
 enableSearch = true
 enableCodeCopy = true

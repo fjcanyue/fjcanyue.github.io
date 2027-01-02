@@ -1,9 +1,15 @@
 {{- /* 文章侧边目录：桌面与移动端均展示清晰的「目录」标题 */ -}}
-<details open class="article-toc">
+{{- $page := . -}}
+{{- $open := true -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $open = .open | default false -}}
+{{- end -}}
+<details class="article-toc"{{ if $open }} open{{ end }}>
   <summary class="article-toc__title">
     {{ i18n "article.table_of_contents" }}
   </summary>
   <div class="article-toc__body">
-    {{ .TableOfContents | emojify }}
+    {{ $page.TableOfContents | emojify }}
   </div>
 </details>
